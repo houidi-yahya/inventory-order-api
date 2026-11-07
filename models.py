@@ -16,6 +16,7 @@ class customers(Base):
         server_default=func.now(),
         nullable=False
     )
+
 class workers(Base): 
     __tablename__ = "workers"
 
@@ -58,8 +59,6 @@ class shops(Base):
     ),
     nullable=True
     )
-
-
 
 class vendors(Base):
     __tablename__="vendors"
