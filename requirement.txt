@@ -2,3 +2,4 @@ alembic
 SQLAlchemy
 psycopg[binary]
 python-dotenv
+fastapi[standard]
