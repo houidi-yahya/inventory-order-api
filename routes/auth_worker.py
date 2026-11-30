@@ -33,9 +33,16 @@ def register_worker(user_info:worker_register_input,db:Session=Depends(get_db)) 
         db.commit()
         db.refresh(worker)
         return worker
-    except IntegrityError as exc: 
+    except IntegrityError as e:
         db.rollback()
-        raise HTTPException(status_code=409,detail="Database constraint conflict (check email, phone, shop, or boss)") from exc
+        name = getattr(e.orig.diag, "constraint_name", None)
+        if name == "workers_email_key":
+            raise HTTPException(status_code=409, detail="email already exists")
+        if name == "fk_workers_shop":
+            raise HTTPException(status_code=404, detail="shop does not exist")
+        if name == "fk_workers_boss":
+            raise HTTPException(status_code=404, detail="boss does not exist")
+        raise HTTPException(status_code=409, detail="database constraint conflict") 
 
 
 @router.post("/login_worker")
@@ -44,6 +51,7 @@ def login_worker(user_info:worker_login,db:Session=Depends(get_db)):
     worker = db.scalar(statement)
     if worker is None or not verify_password(user_info.password,worker.hashed_pass):
         raise HTTPException(status_code=401,detail="wrong user information")
+    
     token = create_access_token(worker.id, worker.job)
     return {"access_token" : token , "token_type" : "bearer"}
     
