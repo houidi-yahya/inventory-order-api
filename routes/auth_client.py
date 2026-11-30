@@ -9,11 +9,11 @@ from models import customers
 from datetime import datetime,timedelta,timezone
 from schemas import client_login_output, client_register_input, client_register_output,client_login_input
 import jwt 
-from routes.security import get_current_user, verify_password , SECRET_KEY , create_access_token
+from routes.security import get_current_user, verify_password , SECRET_KEY , create_access_token , require_role
 router=APIRouter(prefix="/auth_client")
 
 @router.post("/register",status_code=201,response_model=client_register_output)
-def register_customer(user_info:client_register_input,db: Session = Depends(get_db)): 
+def register_customer(user_info:client_register_input,db: Session = Depends(get_db),current_user: dict =Depends(require_role('president'))): 
     try : 
         hashed_password=bcrypt.hashpw(
             user_info.password.encode("utf-8"),

@@ -32,15 +32,15 @@ class workers(Base):
     )
     shop_id: Mapped[int | None] = mapped_column(
     ForeignKey("shops.id", name="fk_workers_shop"),
-    nullable=True
+    nullable=True,default=None
     )
 
     boss_id: Mapped[int | None] = mapped_column(
     ForeignKey("workers.id", ondelete="SET NULL", name="fk_workers_boss"),
-    nullable=True
+    nullable=True,default=None
     )
     job : Mapped[str] = mapped_column(nullable=False)
-    salary : Mapped[Decimal] =mapped_column(Numeric(10,2),nullable=True)
+    salary : Mapped[Decimal | None] =mapped_column(Numeric(10,2),nullable=True)
 
     __table_args__ = (
         CheckConstraint("job in ('manager','president','worker')",name="valid_job"),
