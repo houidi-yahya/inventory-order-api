@@ -15,7 +15,7 @@ def create_access_token(user_id: int, role: str) -> str:
         "iss": ISSUER,
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
-
+ 
 
 def get_current_user(authorization: str | None = Header(default=None)) -> int:
     if authorization is None  : 
@@ -35,3 +35,10 @@ def verify_password(plain_password: str, hashed_password: str):
         plain_password.encode("utf-8"),
         hashed_password.encode("utf-8")
     )
+
+def require_role(*allowed):
+    def checker(user : dict = Depends(get_current_user)):
+        if user["role"] not in allowed:
+            raise HTTPException(status_code=403,detail="not allowed")
+        return user
+    return checker

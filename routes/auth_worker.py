@@ -8,12 +8,13 @@ from dotenv import load_dotenv
 from models import workers
 from datetime import datetime , timezone , timedelta
 from schemas import worker_register_input, worker_register_output , worker_login
-from routes.security import get_current_user , verify_password , SECRET_KEY , create_access_token
+from routes.security import get_current_user , verify_password , SECRET_KEY , create_access_token , require_role
 import jwt
 router=APIRouter(prefix="/auth_worker")
 
 @router.post("/register_worker",status_code=201,response_model=worker_register_output)
-def register_worker(user_info:worker_register_input,db:Session=Depends(get_db)) : 
+def register_worker(user_info:worker_register_input,db:Session=Depends(get_db),current_user: dict =Depends(require_role('president'))) : 
+    
     hashed_password=bcrypt.hashpw(
         user_info.password.encode("utf-8"),
         bcrypt.gensalt()
