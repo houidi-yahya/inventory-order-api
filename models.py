@@ -40,7 +40,7 @@ class workers(Base):
     nullable=True
     )
     job : Mapped[str] = mapped_column(nullable=False)
-    salary : Mapped[Decimal | None] =mapped_column(Numeric(10,2),nullable=True)
+    salary : Mapped[Decimal] =mapped_column(Numeric(10,2),nullable=True)
 
     __table_args__ = (
         CheckConstraint("job in ('manager','president','worker')",name="valid_job"),
@@ -73,8 +73,8 @@ class products(Base):
     id : Mapped[int] = mapped_column(primary_key = True)
     name : Mapped[str] = mapped_column(String(80))
     category : Mapped[str] = mapped_column(String(80))
-    cost: Mapped[Decimal | None] =mapped_column(Numeric(10,2),nullable=False)
-    selling_price: Mapped[Decimal | None] = mapped_column(Numeric(10,2),nullable=False)
+    cost: Mapped[Decimal] =mapped_column(Numeric(10,2),nullable=False)
+    selling_price: Mapped[Decimal] = mapped_column(Numeric(10,2),nullable=False)
 
     __table_args__=( CheckConstraint("selling_price>cost",name="valid_price"),)
 
@@ -124,5 +124,3 @@ class order_items(Base):
         PrimaryKeyConstraint("order_id","object_id"),
         CheckConstraint("quantity >0",name="valid_quantity"),
     )
-
-
