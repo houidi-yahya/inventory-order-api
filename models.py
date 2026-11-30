@@ -32,12 +32,12 @@ class workers(Base):
     )
     shop_id: Mapped[int | None] = mapped_column(
     ForeignKey("shops.id", name="fk_workers_shop"),
-    nullable=True
+    nullable=True,default=None
     )
 
     boss_id: Mapped[int | None] = mapped_column(
     ForeignKey("workers.id", ondelete="SET NULL", name="fk_workers_boss"),
-    nullable=True
+    nullable=True,default=None
     )
     job : Mapped[str] = mapped_column(nullable=False)
     salary : Mapped[Decimal | None] =mapped_column(Numeric(10,2),nullable=True)
@@ -73,8 +73,8 @@ class products(Base):
     id : Mapped[int] = mapped_column(primary_key = True)
     name : Mapped[str] = mapped_column(String(80))
     category : Mapped[str] = mapped_column(String(80))
-    cost: Mapped[Decimal | None] =mapped_column(Numeric(10,2),nullable=False)
-    selling_price: Mapped[Decimal | None] = mapped_column(Numeric(10,2),nullable=False)
+    cost: Mapped[Decimal] =mapped_column(Numeric(10,2),nullable=False)
+    selling_price: Mapped[Decimal] = mapped_column(Numeric(10,2),nullable=False)
 
     __table_args__=( CheckConstraint("selling_price>cost",name="valid_price"),)
 
@@ -124,5 +124,3 @@ class order_items(Base):
         PrimaryKeyConstraint("order_id","object_id"),
         CheckConstraint("quantity >0",name="valid_quantity"),
     )
-
-

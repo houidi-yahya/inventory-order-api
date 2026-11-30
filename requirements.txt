@@ -2,4 +2,7 @@ alembic
 SQLAlchemy
 psycopg[binary]
 python-dotenv
+pyjwt
+bcrypt
 fastapi[standard]
+
