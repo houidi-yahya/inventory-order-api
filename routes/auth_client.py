@@ -36,7 +36,7 @@ def register_customer(user_info:client_register_input,db: Session = Depends(get_
         raise 
 
 
-@router.post("/login_customer",status_code=201)
+@router.post("/login_customer",status_code=200)
 def login_customer(user_info:client_login_input,db:Session=Depends(get_db)):
     statement = select(customers).where(customers.email == user_info.email)
     customer =  db.scalar(statement)
