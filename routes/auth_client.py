@@ -9,7 +9,7 @@ from models import customers
 from datetime import datetime,timedelta,timezone
 from schemas import client_login_output, client_register_input, client_register_output,client_login_input
 import jwt 
-from security import get_current_user, verify_password , SECRET_KEY , create_access_token
+from routes.security import get_current_user, verify_password , SECRET_KEY , create_access_token
 router=APIRouter(prefix="/auth_client")
 
 @router.post("/register",status_code=201,response_model=client_register_output)
@@ -40,6 +40,8 @@ def register_customer(user_info:client_register_input,db: Session = Depends(get_
 def login_customer(user_info:client_login_input,db:Session=Depends(get_db)):
     statement = select(customers).where(customers.email == user_info.email)
     customer =  db.scalar(statement)
+    if customer is None or not verify_password(user_info.password,customer.hashed_pass):
+        raise HTTPException(status_code=401,detail="wrong user information")
     token = create_access_token(customer.id, "customer")
     return {"access_token": token, "token_type": "bearer"}
 

@@ -44,7 +44,7 @@ class worker_register_input(BaseModel):
     @field_validator("salary")
     @classmethod
     def check_salary(cls,value):
-        if len(value)<0:
+        if (value)<0:
             raise ValueError("salary can't be NULL")
 
     @field_validator("password")

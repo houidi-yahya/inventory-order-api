@@ -3,7 +3,7 @@ from fastapi import APIRouter, HTTPException , Depends, Header
 import jwt
 import bcrypt
 from datetime import datetime , timezone , timedelta
-SECRET_KEY=get_env("JWT_SECRET")
+SECRET_KEY=get_env("SECRET_KEY")
 ALGORITHM="HS256"
 ISSUER = "inventory"
 

@@ -1,6 +1,5 @@
 from fastapi import FastAPI
-from routes import auth_client
-from routes import auth_worker
+from routes import auth_client ,auth_worker
 app=FastAPI()
-app.include_router(auth_worker)
-app.include_router(auth_client)
+app.include_router(auth_worker.router)
+app.include_router(auth_client.router)
