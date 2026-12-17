@@ -1,20 +1,22 @@
-from fastapi import APIRouter , HTTPException , Depends , Header
-from database import get_db , get_env
+from fastapi import APIRouter , HTTPException , Depends 
+from database import get_db 
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 import bcrypt
 from sqlalchemy import select
-from dotenv import load_dotenv
 from models import workers
-from datetime import datetime , timezone , timedelta
 from schemas import worker_register_input, worker_register_output , worker_login
-from routes.security import get_current_user , verify_password , SECRET_KEY , create_access_token , require_role
-import jwt
+from routes.security import  verify_password , create_access_token , require_role
 router=APIRouter(prefix="/auth_worker")
+ALLOWED = {
+    "president": {"manager", "worker"},
+    "manager": {"worker"},
+}
 
 @router.post("/register_worker",status_code=201,response_model=worker_register_output)
-def register_worker(user_info:worker_register_input,db:Session=Depends(get_db),current_user: dict =Depends(require_role('president'))) : 
-    
+def register_worker(user_info:worker_register_input,db:Session=Depends(get_db),current_user: dict =Depends(require_role('president',"manager"))) : 
+    if user_info.job not in ALLOWED[current_user["role"]]:
+        raise HTTPException(status_code=403, detail="not allowed to create this job")    
     hashed_password=bcrypt.hashpw(
         user_info.password.encode("utf-8"),
         bcrypt.gensalt()

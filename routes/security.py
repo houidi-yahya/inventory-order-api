@@ -1,5 +1,5 @@
 from database import get_env
-from fastapi import APIRouter, HTTPException , Depends, Header
+from fastapi import HTTPException , Depends, Header
 import jwt
 import bcrypt
 from datetime import datetime , timezone , timedelta
@@ -17,7 +17,7 @@ def create_access_token(user_id: int, role: str) -> str:
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
  
 
-def get_current_user(authorization: str | None = Header(default=None)) -> int:
+def get_current_user(authorization: str | None = Header(default=None)):
     if authorization is None  : 
         raise HTTPException(status_code=401 , detail = "invalid header")
     elif not authorization.startswith("Bearer "):
