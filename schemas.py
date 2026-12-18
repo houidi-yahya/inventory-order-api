@@ -111,17 +111,14 @@ class product_update(BaseModel):
             raise ValueError("cannot be null")
         return value
 
-
-class add_object_to_stock(BaseModel):
-    id : int
-    name:str
-    category:str
-    price:Decimal= Field(max_digits=10, decimal_places=2)
-    cost:Decimal= Field(max_digits=10, decimal_places=2)
-    shop_id:int
-    quantity:int=0
-
 class order(BaseModel):
     customer_email:EmailStr
     object_name:str
     quantity:int=Field(gt=0)
+
+class stock_input(BaseModel):
+    quantity: int = Field(ge=0)
+
+class product_vendor_output(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    vendor_id: int
