@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped , mapped_column
-from sqlalchemy import DateTime, func , String , ForeignKey ,CheckConstraint,PrimaryKeyConstraint,Numeric
+from sqlalchemy import DateTime, func , String , ForeignKey ,CheckConstraint,PrimaryKeyConstraint,Numeric,Index,text
 from database import Base
 from datetime import datetime
 from decimal import Decimal
@@ -101,15 +101,29 @@ class products_vendors(Base):
     )
 
 class orders(Base):
-    __tablename__="orders"
+    __tablename__ = "orders"
 
-    id : Mapped[int] = mapped_column(primary_key = True)
-    customer_id : Mapped[int] = mapped_column(ForeignKey("customers.id"))
-    shop_id : Mapped[int] = mapped_column(ForeignKey("shops.id"))
-    creation_date : Mapped[datetime] = mapped_column(
+    id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"))
+    shop_id: Mapped[int] = mapped_column(ForeignKey("shops.id"))
+    status: Mapped[str] = mapped_column(String(20), server_default="cart")
+    creation_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "status in ('cart','ordered','done','cancelled')",
+            name="valid_status",
+        ),
+        Index(
+            "one_cart_per_customer",
+            "customer_id",
+            unique=True,
+            postgresql_where=text("status = 'cart'"),
+        ),
     )
 
 class order_items(Base):

@@ -111,10 +111,26 @@ class product_update(BaseModel):
             raise ValueError("cannot be null")
         return value
 
-class order(BaseModel):
-    customer_email:EmailStr
-    object_name:str
-    quantity:int=Field(gt=0)
+class add_to_cart_input(BaseModel):
+    product_id:int
+    shop_id:int
+    quantity:int
+    
+class order_item_out(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    object_id: int
+    quantity: int
+    unit_price: Decimal
+
+
+class order_detail(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    shop_id: int
+    status: str
+    creation_date: datetime
+    items: list[order_item_out]
+    total: Decimal    
 
 class stock_input(BaseModel):
     quantity: int = Field(ge=0)
