@@ -5,6 +5,7 @@ from database import SessionLocal
 from models import workers
 
 def main():
+    name=input("nom: ")
     password = getpass("Password: ")          
     email = input("email : ")
     phone=input("phone number : ")
@@ -14,7 +15,7 @@ def main():
             print("already exists")
             return
         hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
-        db.add(workers(name="kroxy", hashed_pass=hashed, job="president" , email=email,phone_number=phone))
+        db.add(workers(name=name, hashed_pass=hashed, job="president" , email=email,phone_number=phone))
         db.commit()
         print("created")
 
