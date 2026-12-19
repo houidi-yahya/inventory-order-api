@@ -10,3 +10,11 @@ app.include_router(auth_client.router)
 app.include_router(link.router)
 app.include_router(orders.router)
 app.include_router(stats.router)
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5500"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
