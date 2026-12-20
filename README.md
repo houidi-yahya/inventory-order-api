@@ -526,7 +526,4 @@ Potential improvements include:
 
 ---
 
-## License
-
-This project is available under the MIT License.
 
