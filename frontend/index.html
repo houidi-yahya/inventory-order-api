@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Inventory Shop</h1>
+  <div id="who" hidden><span id="whoText"></span> <button id="logoutBtn">Logout</button></div>
+</header>
+<p id="msg" role="status"></p>
+
+<section id="auth">
+  <h2>Sign in</h2>
+  <select id="mode">
+    <option value="customer">Customer</option>
+    <option value="staff">Staff</option>
+  </select>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password (min 8)" autocomplete="current-password">
+  <input id="phone" placeholder="Phone (register only)">
+  <div class="row">
+    <button id="loginBtn">Login</button>
+    <button id="registerBtn" class="secondary">Register (customer)</button>
+  </div>
+</section>
+
+<section id="customer" hidden>
+  <div class="cols">
+    <div>
+      <h2>Products</h2>
+      <input id="search" placeholder="Search products">
+      <div id="products" class="grid"></div>
+    </div>
+    <aside>
+      <h2>Cart</h2>
+      <div id="cart"></div>
+      <div id="lastOrder"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="president" hidden>
+  <h2>Statistics</h2>
+  <div class="row" id="tabs"></div>
+  <div id="statsOut"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
